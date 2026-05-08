@@ -1,0 +1,91 @@
+###read all users(REQUEST TO PROTECTED ROUTE)
+GET http://localhost:4000/user-api/users
+
+
+
+//all information is shown
+//push and put support data to the api as body of the request object
+//get and delete do not support body of the request object.so that these 2 request can send data through
+//end point  
+
+###read specific user by id(PROTECTED ROUTE)
+GET http://localhost:4000/user-api/user
+
+ 
+###create new user
+POST http://localhost:4000/user-api/users
+Content-Type: application/json
+
+{
+    "username":"camp",
+    "password":"camp",
+    "email":"camp@gmail.com",
+    "age":20
+}
+
+###update the user
+//from content-type to the ending brace is called as body
+//get and delete do not support body
+PUT http://localhost:4000/user-api/users/69aee9f5ac5f0ca7f29d29fb
+Content-Type: application/json
+
+{
+    "username":"deeksh",
+    "password":"deeksh",
+    "email":"deeksh@gmail.com",
+    "age":20
+}
+###delete a user by id
+DELETE http://localhost:4000/user-api/users/69aee9f5ac5f0ca7f29d29fb
+
+###add product to user cart
+PUT http://localhost:4000/user-api/cart/product-id/69b251a0fe67ff1eb62e97ac
+
+###user login
+POST http://localhost:4000/user-api/auth
+Content-Type: application/json
+
+{
+    "email":"deeksh@gmail.com",
+    "password":"deeksh"
+}
+
+
+
+###create requests for product api
+
+###get all the products
+GET http://localhost:4000/product-api/products
+ 
+
+###get product by id
+GET http://localhost:4000/product-api/products/3
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlZWtzaEBnbWFpbC5jb20iLCJpYXQiOjE3NzMwNzA4NDMsImV4cCI6MTc3MzA3NDQ0M30.jIWKdnI3DBXUnWHLHrKSclZkOpkWO1V6x3-CNLXp8WA; Path=/; HttpOnly; SameSite=Lax
+
+###create new product
+POST http://localhost:4000/product-api/products
+Content-Type: application/json
+
+{
+    "productId":1,
+    "productName":"tv",
+    "price":40000,
+    "brand":"gg"
+}
+
+###update a product by id
+PUT http://localhost:4000/product-api/products/2
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlZWtzaEBnbWFpbC5jb20iLCJpYXQiOjE3NzMwNzA4NDMsImV4cCI6MTc3MzA3NDQ0M30.jIWKdnI3DBXUnWHLHrKSclZkOpkWO1V6x3-CNLXp8WA; Path=/; HttpOnly; SameSite=Lax
+Content-Type: application/json
+
+{
+    "productId":2,
+    "productName":"Shampoo",
+    "price":30000,
+    "brand":"ksdfd"
+}
+
+###delete a product by id
+DELETE http://localhost:4000/product-api/products/2
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRlZWtzaEBnbWFpbC5jb20iLCJpYXQiOjE3NzMwNzA4NDMsImV4cCI6MTc3MzA3NDQ0M30.jIWKdnI3DBXUnWHLHrKSclZkOpkWO1V6x3-CNLXp8WA; Path=/; HttpOnly; SameSite=Lax
+ 
